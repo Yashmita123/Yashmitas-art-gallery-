@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yashmita's Art Gallery - Contemporary Art Collection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, black, maroon);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .logo img {
+    width: 120px;
+    height: auto;
+    display: block;
+    
+}
+
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 2rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+           
+        }
+
+         
+
+       
+        .section-hidden {
+            display: none;
+        }
+
+        
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+             position: relative;
+             height: 100vh;
+             width: 100%;
+            background-image: url("https://i.pinimg.com/736x/1a/ee/fa/1aeefa1cdafa94db81318eda0dce9f01.jpg"); 
+            background-size: cover;
+            background-position: center;
+
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color:rgb(166, 5, 5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color:white;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg,black,maroon);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Category Section */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .art-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .art-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .art-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg,white, maroon);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            
+        }
+
+        .art-info {
+            padding: 1.5rem;
+        }
+
+        .art-info h3 {
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .art-info p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .art-price {
+            font-size: 1.5rem;
+            color: maroon;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .add-to-cart {
+            background: maroon;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: maroon;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-content h2 {
+            color: maroon;
+            margin-bottom: 1rem;
+        }
+
+        .about-content p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        /* FAQ Section */
+        .faq-item {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .faq-question {
+            font-weight: bold;
+            color: maroon;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            color: #666;
+            line-height: 1.8;
+            display: none;
+            margin-top: 0.5rem;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        /* Contact Section */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: maroon;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-button {
+            background: linear-gradient(135deg, maroon, black);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            transition: transform 0.3s;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-modal.active {
+            display: flex;
+        }
+
+        .cart-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-cart {
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #666;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .remove-item {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cart-total {
+            margin-top: 1.5rem;
+            text-align: right;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: maroon;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+
+        /* Footer */
+        footer {
+            background: grey;
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+
+        
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+
+        .footer-social {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.footer-social img {
+    width: 100px;
+    height: 100px;
+    margin: 0 8px;
+   
+   border-radius: 50px;
+    transition: 0.3s;
+}
+
+.footer-social img:hover {
+    opacity: 1;
+}
+
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: maroon;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid white;
+            color: white;
+        }
+
+        .footer-bottom a {
+            color: maroon;
+            text-decoration: none;
+        }
+
+        h2 {
+            color: maroon;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        /* ================= RESPONSIVE DESIGN ================= */
+
+/* Make all images responsive */
+
+
+/* Tablets & small laptops */
+@media (max-width: 1024px) {
+
+    nav {
+        padding: 0 1rem;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    section {
+        padding: 6rem 1.5rem 3rem;
+    }
+
+    
+}
+
+/* Mobile devices */
+@media (max-width: 768px) {
+
+    header {
+        padding: 0.8rem 0;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .logo img {
+        width: 120px;
+        height: auto;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+        font-size: 0.9rem;
+    }
+
+    .hero {
+        height: auto;
+        padding: 6rem 1rem 3rem;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+        line-height: 1.3;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .cta-button {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    section {
+        min-height: auto;
+        padding: 5rem 1rem 3rem;
+    }
+
+    .featured-grid,
+    .category-grid,
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+
+    .cart-content {
+        width: 95%;
+        padding: 1.5rem;
+    }
+
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .cart-total {
+        text-align: left;
+        font-size: 1.2rem;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 480px) {
+
+    .hero h1 {
+        font-size: 1.7rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .art-price {
+        font-size: 1.2rem;
+    }
+
+    .footer-social img {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+
+.art-image {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+}
+
+.art-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 1024px) {
+    .art-image { height: 260px; }
+}
+
+@media (max-width: 768px) {
+    .art-image { height: 220px; }
+}
+
+@media (max-width: 480px) {
+    .art-image { height: 180px; }
+}
+
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                 <img src="https://scontent.fkhi2-2.fna.fbcdn.net/v/t1.15752-9/608315462_1572330024011763_777835053518231846_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=0024fc&_nc_ohc=9r6Xui275DwQ7kNvwF42rHH&_nc_oc=Adka4e0rSrATeVLvSdet8ZtP13_7Z5xwRd9Ulu5OC-vlCI8BgM5Qgioh-KWIx3piYUU&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fkhi2-2.fna&oh=03_Q7cD4QEWLIy5lNjjgIjzk4BaA2okx_bSoMZ9iSoZ7TtxJwFgkA&oe=69826A82" alt="Art Logo">
+            </div>
+            <ul class="nav-links">
+                <li><a onclick="showSection('home')">Home</a></li>
+                <li><a onclick="showSection('category')">Category</a></li>
+                <li><a onclick="showSection('about')">About</a></li>
+                <li><a onclick="showSection('faq')">FAQ</a></li>
+                <li><a onclick="showSection('contact')">Contact</a></li>
+                <li class="cart-icon" onclick="toggleCart()">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home">
+        <div class="hero">
+            <h1> WELCOME <br> TO <br>
+            YASHMITA'S <br>
+            ART GALLERY</h1>
+            <p> Discover timeless art crafted to move your soul.</p>
+            <button class="cta-button" onclick="showSection('category')">Explore Collection</button>
+        </div>
+
+        
+        <div class="featured-grid">
+            <div class="art-card">
+                <div class="art-image">
+                    <img src="https://i.pinimg.com/1200x/5b/7a/1e/5b7a1e8edc8523ad55cf2c3c1f4c51a2.jpg" alt="Artwork 1">
+                </div>
+                <div class="art-info">
+                    <h3>the candle</h3>                
+                    <p>Contemporary Abstract</p>
+                    <div class="art-price">$599</div>
+                    <button class="add-to-cart" onclick="addToCart('the candle', 599)">Add to Cart</button>
+                </div>
+
+                
+    
+    
+
+            </div>
+            <div class="art-card">
+                <div class="art-image">
+                    <img src="https://i.pinimg.com/736x/c9/e3/3d/c9e33d1b4aa313b66a7ca0a69505d847.jpg" alt="Artwork 2"></div>
+                <div class="art-info">
+                    <h3>love birds</h3>
+                    <p>Marvelous Painting</p>
+                    <div class="art-price">$799</div>
+                    <button class="add-to-cart" onclick="addToCart('love birds', 799)">Add to Cart</button>
+                </div>
+            </div>
+            <div class="art-card">
+                <div class="art-image">
+                     <img src="https://i.pinimg.com/736x/bd/c5/11/bdc5112c0ed71512f800acde6c3de82b.jpg" alt="Artwork 3">
+                </div>
+                
+                <div class="art-info">
+                    <h3>Rose Serenity</h3>
+                    <p>Modern Portrait</p>
+                    <div class="art-price">$1,299</div>
+                    <button class="add-to-cart" onclick="addToCart('Rose Serenity', 1299)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Section -->
+    <section id="category" class="section-hidden">
+        <h2>Art Categories</h2>
+        <div class="category-grid">
+            <div class="art-card">
+                <div class="art-image">
+                    
+                    <img src="https://i.pinimg.com/1200x/bc/b6/09/bcb609b9fa1abe710f5acce826a210fa.jpg" alt="Artwork 4"></div>
+                <div class="art-info">
+                    <h3>the lady</h3>
+                    <p>Bold contemporary piece with vibrant colors</p>
+                    <div class="art-price">$899</div>
+                    <button class="add-to-cart" onclick="addToCart('the lady', 899)">Add to Cart</button>
+                </div>
+            </div>
+            <div class="art-card">
+                <div class="art-image">
+                 <img src="https://i.pinimg.com/736x/f4/57/95/f45795e7667563b6b2efcdd67d9367ee.jpg" alt="Artwork 6">
+                </div> 
+                <div class="art-info">
+                    <h3>chandelier</h3>
+                    <p>Breathtaking art</p>
+                    <div class="art-price">$1,099</div>
+                    <button class="add-to-cart" onclick="addToCart('chandelier', 1099)">Add to Cart</button>
+                </div>
+            </div>
+            <div class="art-card">
+                <div class="art-image">
+                     <img src="https://i.pinimg.com/736x/77/a8/b4/77a8b47e36fb0ce3030a31c7ea38b3df.jpg" alt="Artwork 7">
+                </div>
+                <div class="art-info">
+                    <h3>piano</h3>
+                    <p>this art has emotions</p>
+                    <div class="art-price">$749</div>
+                    <button class="add-to-cart" onclick="addToCart('piano', 749)">Add to Cart</button>
+                </div>
+            </div>
+            <div class="art-card">
+                <div class="art-image">
+                     <img src="https://i.pinimg.com/736x/11/b2/34/11b2349743e406be35eec443ea9aac8b.jpg" alt="Artwork 8">
+                </div> 
+
+                <div class="art-info">
+                    <h3>guitar</h3>
+                    <p>Delicate artwork</p>
+                    <div class="art-price">$649</div>
+                    <button class="add-to-cart" onclick="addToCart('guitar', 649)">Add to Cart</button>
+                </div>
+            </div>
+            <div class="art-card">
+                <div class="art-image">
+                     <img src="https://i.pinimg.com/736x/51/42/8c/51428c06e0631a37c7159042e98400ce.jpg" alt="Artwork 9">
+                </div>
+                <div class="art-info">
+                    <h3>the moon</h3>
+                    <p>Urban nightscape photography</p>
+                    <div class="art-price">$949</div>
+                    <button class="add-to-cart" onclick="addToCart('the moon', 949)">Add to Cart</button>
+                </div>
+            </div>
+            <div class="art-card">
+                <div class="art-image">
+                     <img src="https://i.pinimg.com/736x/93/10/9f/93109f7cc0e9f6c4ca779aa0a8fc2a8c.jpg" alt="Artwork 10">
+                </div>
+                <div class="art-info">
+                    <h3>Swan</h3>
+                    <p>Magical art</p>
+                    <div class="art-price">$1,199</div>
+                    <button class="add-to-cart" onclick="addToCart('Swan', 1199)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-hidden">
+        <div class="about-content">
+            <h2>About Yashmita's Art Gallery</h2>
+            <p>Welcome to Yashmita's Art Gallery, where art meets passion. Established in 2025, we have been dedicated to bringing exceptional contemporary and traditional artworks to collectors and art enthusiasts worldwide.</p>
+            <p>Our curated collection features works from emerging and established artists, spanning various mediums including paintings, sculptures, photography, and mixed media. Each piece is carefully selected for its unique artistic merit and emotional impact.</p>
+            <p>We believe art has the power to transform spaces and inspire minds. Our mission is to make fine art accessible to everyone, whether you're a seasoned collector or purchasing your first piece.</p>
+            <p>Our team of art consultants is committed to helping you find the perfect artwork that resonates with your personal taste and complements your space. We offer personalized recommendations, expert authentication, and worldwide shipping to ensure your art-buying experience is seamless and enjoyable.</p>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section-hidden">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                How do I purchase artwork? <span>+</span>
+            </div>
+            <div class="faq-answer">
+                Simply browse our collection, click "Add to Cart" on any piece that interests you, and proceed to checkout. You can also contact us directly for personalized assistance with your purchase.
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                Do you offer international shipping? <span>+</span>
+            </div>
+            <div class="faq-answer">
+                Yes, we ship worldwide! All artworks are professionally packaged and insured during transit. Shipping costs and delivery times vary by location and will be calculated at checkout.
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                Are the artworks authenticated? <span>+</span>
+            </div>
+            <div class="faq-answer">
+                Absolutely. Every artwork comes with a certificate of authenticity from the artist or gallery. We guarantee the provenance and quality of all pieces in our collection.
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                What is your return policy? <span>+</span>
+            </div>
+            <div class="faq-answer">
+                We offer a 14-day return policy for all purchases. If you're not completely satisfied with your artwork, you may return it in its original condition for a full refund, minus shipping costs.
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                Can I commission custom artwork? <span>+</span>
+            </div>
+            <div class="faq-answer">
+                Yes! We work with several artists who accept commissions. Contact us with your ideas, preferred style, and budget, and we'll connect you with the right artist for your project.
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-hidden">
+        <h2>Contact Us</h2>
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required></textarea>
+            </div>
+            <button type="submit" class="submit-button">Send Message</button>
+        </form>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Shopping Cart</h2>
+                <span class="close-cart" onclick="toggleCart()">✕</span>
+            </div>
+            <div id="cartItems"></div>
+            <div class="cart-total" id="cartTotal"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Gallery Location</h3>
+                <p> Main Gallery – 1st Floor, lakhidar, shikarpur.</p>
+                <p>Pakistan</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Information</h3>
+                <p>Phone: 0333123456</p>
+                <p>Email: info@yashmitasartgallery.com</p>
+                <p>Hours: Mon-Sat 10AM-6PM</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#" onclick="showSection('about')">About Us</a>
+                <a href="#" onclick="showSection('faq')">Privacy Policy</a>
+                <a href="#" onclick="showSection('faq')">Delivery Information</a>
+                <a href="#" onclick="showSection('contact')">Contact</a>
+            </div>
+        </div>
+         <div class="footer-social">
+            <a href="#"><img src="data:image/jpeg;base64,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" alt="saus"></a>
+            <a href="#"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXCpSJxBmSPVMwGYflFO4OYx4E2X2Mk5XrK9pUn7UxFpk2AozkwCDpFBMrZw&s" alt="iba"></a>
+            <a href="#"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXmjuH-34Q5Ym8wMR7j4IllvKl4v4fDOflwn8e8M1pOXjXe4ssWuGQAZO0ne8&s" alt="sindhlogo"></a>
+            <a href="#"><img src="https://pitp-sibau.com/wp-content/uploads/2025/01/pitp-logo-web-177x74.png" alt="PITP"></a>
+        
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Yashmita's Art Gallery. All rights reserved. | Developed by <a href="https://yashmita.dev" target="_blank">yashmita.dev</a></p>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+
+        function showSection(sectionId) {
+            const sections = ['home', 'category', 'about', 'faq', 'contact'];
+            sections.forEach(section => {
+                const el = document.getElementById(section);
+                if (section === sectionId) {
+                    el.classList.remove('section-hidden');
+                } else {
+                    el.classList.add('section-hidden');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartCount();
+            alert(`${name} added to cart!`);
+        }
+
+        function updateCartCount() {
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.toggle('active');
+            if (modal.classList.contains('active')) {
+                displayCart();
+            }
+        }
+
+        function displayCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="empty-cart">Your cart is empty</div>';
+                cartTotal.innerHTML = '';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                html += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <strong>${item.name}</strong><br>
+                            $${item.price.toLocaleString()}
+                        </div>
+                        <button class="remove-item" onclick="removeFromCart(${index})">Remove</button>
+                    </div>
+                `;
+            });
+
+            cartItems.innerHTML = html;
+            cartTotal.innerHTML = `Total: $${total.toLocaleString()}`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartCount();
+            displayCart();
+        }
+
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('span');
+            answer.classList.toggle('active');
+            icon.textContent = answer.classList.contains('active') ? '−' : '+';
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
